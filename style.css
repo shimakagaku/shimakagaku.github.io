@@ -80,6 +80,11 @@ details ol,details ul{padding-left:1.5em}
 .hrs button[aria-pressed=true]{border-color:var(--sango)}
 .hrs b{display:block;font-size:30px;line-height:1.4;color:var(--sango);font-variant-numeric:tabular-nums}
 
+.eto{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:48px;align-items:center;margin-top:20px}
+.eto video{display:block;width:100%;aspect-ratio:9/16;border-radius:18px;background:#f7b718}
+.eto p+p{margin-top:12px}.eto .btn{background:var(--sango);font-size:20px;padding:11px 34px}.eto .btn:hover{background:#b93628}.eto .mini{font-size:15px;line-height:1.9}
+@media(max-width:800px){.eto{grid-template-columns:1fr;gap:24px}.eto video{max-width:280px;margin:0 auto}}
+
 .quiz{max-width:720px;margin-top:20px}
 .quiz .q{font-size:24px;font-weight:900;color:var(--deep)}
 .ans{display:grid;gap:10px;margin-top:14px}
