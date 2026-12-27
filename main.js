@@ -27,42 +27,7 @@ all("[data-d]").forEach(function(b){b.addEventListener("click",function(){
 })});
 iro();
 
-/* 2. 塩水とたまご（水200mL、小さじ1=6g、たまごの密度1.08、塩水の密度は近似） */
-var n=0,MAX=7;
-function egg(){
-  var g=n*6,w=g/(200+g),den=1+0.72*w,y,s;
-  if(n===0){y=0;s="ただの{水|みず}。たまごはしずんでいるよ。"}
-  else if(den<1.075){y=0;s=n===1?"{塩|しお}1ぱい。{海|うみ}の{水|みず}に{近|ちか}いこさ。まだしずんでいる。":"{塩|しお}"+n+"はい。まだしずんでいる。"}
-  else if(den<1.08){y=-22;s="{塩|しお}"+n+"はい。あれ、ふわっとしてきた？"}
-  else{y=-Math.min(128,112+(n-5)*8);s="{塩|しお}"+n+"はい。うかんだ！"+(n===MAX?" ここでおしまい。":"")}
-  $("#egg").style.transform="translateY("+y+"px)";$("#eggSay").innerHTML=r(s);$("#salt").disabled=n>=MAX;
-  var h="";for(var i=0;i<n*7;i++)h+='<circle cx="'+(102+(i*47)%116)+'" cy="'+(108+(i*71)%146)+'" r="2.2"/>';
-  $("#tsubu").innerHTML=h;
-}
-$("#salt").addEventListener("click",function(){if(n<MAX)n++;egg()});
-$("#eggReset").addEventListener("click",function(){n=0;egg()});
-egg();
-
-/* 3. 心ぞうのリズム */
-var T=[],slot=0,res=[0,0],hs=all("[data-h]"),START="ドキンに{合|あ}わせて、ハートをおそう。";
-function hsay(s){$("#hSay").innerHTML=r(s)}
-hsay(START);
-function pick(i){slot=i;T=[];hs.forEach(function(b,k){b.setAttribute("aria-pressed",k===i)})}
-hs.forEach(function(b){b.addEventListener("click",function(){pick(+b.dataset.h);hsay(slot?"20{回|かい}ジャンプしたら、すぐにはかろう。":START)})});
-$("#heart").addEventListener("click",function(){
-  var t=performance.now();
-  if(T.length&&t-T[T.length-1]>3000)T=[];
-  T.push(t);
-  if(T.length<10){hsay("あと "+(10-T.length)+"{回|かい}");return}
-  var bpm=Math.round(9*60000/(T[9]-T[0]));T=[];
-  if(bpm<40||bpm>220){hsay("うまくはかれなかったみたい。もう{一度|いちど}やってみよう。");return}
-  res[slot]=bpm;hs[slot].querySelector("b").textContent=bpm;
-  if(res[0]&&res[1]){var d=res[1]-res[0];hsay(d>0?"ジャンプのあとは、1{分|ぷん}で"+d+"{回|かい}ふえたね！":"あまり{変|か}わらなかったね。もう{一度|いちど}ためしてみる？")}
-  else if(slot===0){pick(1);hsay("はかれたよ！ つぎは20{回|かい}ジャンプしてから。")}
-  else{pick(0);hsay("はかれたよ！ {休|やす}んでから、じっとしてはかろう。")}
-});
-
-/* 4. クイズ（aは正解の番号） */
+/* 2. クイズ（aは正解の番号） */
 var Q=[
  {q:"サンゴは、つぎのうちどのなかま？",c:["{植物|しょくぶつ}","{動物|どうぶつ}","{石|いし}"],a:1,e:"サンゴは、クラゲやイソギンチャクに{近|ちか}い{動物|どうぶつ}です。「ポリプ」という{小|ちい}さな{体|からだ}がたくさん{集|あつ}まってくらしています。"},
  {q:"{海|うみ}の{水|みず}1リットルに、{塩|しお}はどのくらい？",c:["{約|やく}3グラム","{約|やく}35グラム","{約|やく}350グラム"],a:1,e:"{約|やく}35グラム。{小|こ}さじ6ぱいくらいです。{海|うみ}の{場所|ばしょ}によって、{少|すこ}しちがいます。"},
