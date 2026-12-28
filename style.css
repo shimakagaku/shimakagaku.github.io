@@ -80,6 +80,8 @@ details ol,details ul{padding-left:1.5em}
 .kobo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kobo .pic{display:block}.kobo img{display:block;width:100%;height:auto;border-radius:18px}
 @media(max-width:800px){.kobo{grid-template-columns:1fr}}
 
+.tsugi{font-size:clamp(22px,3.2vw,28px);margin-top:56px}.eto ol{margin:12px 0;padding-left:1.5em;font-weight:700}
+
 .quiz{max-width:720px;margin-top:20px}
 .quiz .q{font-size:24px;font-weight:900;color:var(--deep)}
 .ans{display:grid;gap:10px;margin-top:14px}
