@@ -80,6 +80,10 @@ details ol,details ul{padding-left:1.5em}
 .kobo{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.kobo .pic{display:block}.kobo img{display:block;width:100%;height:auto;border-radius:18px}
 @media(max-width:800px){.kobo{grid-template-columns:1fr}}
 
+.eto.yoko{align-items:start}.eto.yoko video{aspect-ratio:16/9;max-width:none;background:var(--deep)}
+.eto.yoko .tate video{aspect-ratio:9/16;max-width:280px;margin:14px 0 8px}
+@media(max-width:800px){.eto.yoko .tate video{margin:14px auto 8px}}
+
 .shibai{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:36px;margin-top:20px}
 .shibai video{display:block;width:100%;aspect-ratio:16/9;border-radius:18px;background:var(--deep)}
 .shibai h4{color:var(--deep);font-size:20px;font-weight:900;line-height:1.7;margin-top:14px}
