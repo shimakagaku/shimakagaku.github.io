@@ -46,3 +46,31 @@ function quiz(){
 function end(){$("#qq").innerHTML=r(Q.length+"{問中|もんちゅう} "+pt+"{問|もん} せいかい！");$("#qa").innerHTML="";$("#qf").innerHTML='<button class="btn" type="button" id="qr">もう'+r("{一度|いちど}")+'</button>';$("#qr").addEventListener("click",function(){qi=pt=0;quiz()})}
 quiz();
 })();
+
+/* インスタ：ぬちぐすいデータラボの insta.json の投稿をならべる。動画は押したときだけ読みこむ */
+(function(){
+"use strict";
+var list=document.getElementById("instaList"),BASE="https://nuchigusui-datalab.github.io/";
+if(!list||!window.fetch)return;
+function el(t,c,x){var e=document.createElement(t);if(c)e.className=c;if(x)e.textContent=x;return e}
+function abs(u){try{var x=new URL(u,BASE);return x.protocol==="https:"?x.href:""}catch(e){return ""}}
+var box=el("dialog","insta-box"),video=el("video"),cap=el("p"),name=el("b"),link=el("a","","インスタでみる"),x=el("button","insta-close","×");
+video.controls=true;video.playsInline=true;link.target="_blank";link.rel="noopener";x.type="button";x.setAttribute("aria-label","とじる");
+cap.append(name,link);box.append(video,cap,x);document.body.append(box);
+box.addEventListener("click",function(e){if(e.target===box||e.target===x)box.close()});
+box.addEventListener("close",function(){video.pause();video.removeAttribute("src");video.load()});
+fetch(BASE+"insta.json",{cache:"no-cache"}).then(function(a){if(!a.ok)throw 0;return a.json()}).then(function(d){
+  (d.posts||[]).forEach(function(q){
+    var o=typeof q==="string"?{url:q}:(q||{}),m=String(o.url).match(/instagram\.com\/(?:[\w.]+\/)?(?:p|reels?|tv)\/([\w-]+)/);
+    if(!m)return;
+    var url="https://www.instagram.com/p/"+m[1]+"/",v=o.video&&abs(o.video),t=o.title||"インスタの とうこう";
+    var it=el(v?"button":"a","insta-item"),pic=el("span","insta-pic"+(v?" insta-play":""));
+    if(o.thumb){var im=el("img");im.loading="lazy";im.alt="";im.width=640;im.height=480;im.src=abs(o.thumb);pic.append(im)}
+    it.append(pic,el("b","",t));
+    if(v){it.type="button";it.addEventListener("click",function(){video.src=v;video.setAttribute("aria-label",t);name.textContent=t;link.href=url;box.showModal();video.play().catch(function(){})})}
+    else{it.href=url;it.target="_blank";it.rel="noopener"}
+    list.append(it);
+  });
+  if(!list.children.length)list.hidden=true;
+}).catch(function(){list.hidden=true});
+})();
