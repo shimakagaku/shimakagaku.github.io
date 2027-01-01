@@ -102,6 +102,13 @@ details ol,details ul{padding-left:1.5em}
 .fb{min-height:8em;margin-top:14px}
 .sheetcta{display:grid;grid-template-columns:1fr 260px;gap:40px;align-items:center}
 @media(max-width:700px){.sheetcta{grid-template-columns:1fr}.sheetcta svg{max-width:200px}}
+.rinen-lead{font-size:clamp(20px,3vw,26px);font-weight:900;color:var(--deep);margin-top:14px}
+.michi{list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px;margin:24px 0 32px}
+.michi li{border-top:6px solid var(--kiiro);padding-top:14px}
+.michi li:nth-child(2){border-color:var(--sango)}.michi li:nth-child(3){border-color:var(--kusa)}
+.rinen-in p{max-width:44em}.rinen-in p+p{margin-top:12px}
+@media(max-width:800px){.michi{grid-template-columns:minmax(0,1fr);gap:24px}}
+
 footer{border-top:2px solid var(--usui);padding:52px 0 60px;font-size:16px;line-height:1.95}
 footer h2{font-size:24px}
 footer p,footer ul{max-width:44em;margin-top:10px}
